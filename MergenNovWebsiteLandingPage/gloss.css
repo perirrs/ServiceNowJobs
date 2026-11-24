@@ -243,3 +243,46 @@ main { counter-reset: ch; }
   .opener > * { max-width: none; }
   .toc { grid-template-columns: 1fr; }
 }
+
+/* ───────── The globe hero: a sphere larger than the screen, held while scroll turns and lifts it ───────── */
+.hero--globe { display: block; min-height: 0; height: 260vh; padding: 0; background: radial-gradient(90% 70% at 70% 40%, #03131c, #01070b 70%); }
+.gh { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.5rem; padding: 6rem var(--gutter) 1.5rem; }
+.gh > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gh::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(1, 7, 11, .82) 0%, rgba(1, 7, 11, .45) 34%, rgba(1, 7, 11, 0) 60%), linear-gradient(0deg, rgba(1, 7, 11, .7), rgba(1, 7, 11, 0) 30%); }
+#globeLabels, .gh__glow { position: absolute; inset: 0; pointer-events: none; }
+.gh__glow { z-index: 3; opacity: 0; background: linear-gradient(180deg, rgba(1, 8, 13, 0) 0%, rgba(47, 120, 255, .5) 40%, rgba(72, 209, 204, .75) 78%, rgba(126, 240, 176, .85) 100%); }
+.gh__note { position: absolute; right: var(--gutter); bottom: 7.5rem; z-index: 2; max-width: 16rem; text-align: right; font: 500 .6rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg3); opacity: calc(1 - var(--gq, 0) * 3); }
+.hero--globe .hero__body, .hero--globe .hero__mods { position: relative; z-index: 2; margin: 0; }
+.hero--globe .hero__mods { opacity: calc(1 - var(--gq, 0) * 2.4); }
+.hero--globe .fig { display: none !important; }
+.on-globe .stage, .on-globe .glow-spot { display: none; }
+.glabel { position: absolute; left: 0; top: 0; z-index: 1; opacity: 0; transition: opacity .5s ease; will-change: transform; }
+.glabel b { position: absolute; left: 11px; bottom: 9px; white-space: nowrap; font: 700 .62rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: .36rem .52rem; border-radius: 4px; color: #eafffb;
+  background: rgba(2, 22, 32, .8); box-shadow: inset 0 0 0 1px rgba(72, 209, 204, .6), 0 8px 20px -8px rgba(0, 0, 0, .8); transform: translateY(8px) scale(.85); transform-origin: 0 100%; transition: transform .55s cubic-bezier(.2, 1.3, .3, 1); }
+.glabel b::before { content: ""; position: absolute; left: -9px; bottom: -7px; width: 12px; height: 1px; background: rgba(72, 209, 204, .8); transform: rotate(-38deg); transform-origin: 100% 50%; }
+.glabel i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #4cda84; }
+.glabel.is-on { opacity: 1; }
+.glabel.is-on b { transform: none; }
+.glabel.is-on i { animation: gping 1.8s ease-out infinite; }
+.glabel--new b { background: var(--g-brand); color: #022433; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 0 22px rgba(72, 209, 204, .9); }
+@keyframes gping { from { box-shadow: 0 0 0 0 rgba(76, 218, 132, .75); } to { box-shadow: 0 0 0 16px rgba(76, 218, 132, 0); } }
+/* the horizon carries on into the top of the story */
+body:not(.home) .opener::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 46vh; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(126, 240, 176, .85) 0%, rgba(72, 209, 204, .5) 20%, rgba(47, 120, 255, .18) 55%, rgba(47, 120, 255, 0) 100%); }
+body:not(.home) .opener { isolation: isolate; padding-top: 30vh; box-shadow: none; }
+.opener .record { position: static; width: auto; max-width: 22rem; grid-column: 1 / -1; }
+@media (max-width: 999px) {
+  .hero--globe { height: 190vh; }
+  .gh { padding: 5.5rem var(--gutter) 1rem; gap: 1rem; }
+  .gh::after { background: linear-gradient(0deg, rgba(1, 7, 11, .92) 0%, rgba(1, 7, 11, .6) 45%, rgba(1, 7, 11, 0) 75%); }
+  .gh__note { display: none; }
+  .hero--globe .hero__stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .7rem 1.4rem; margin-top: 1.1rem; }
+  .hero--globe .hero__stats b { font-size: 1.25rem; }
+  .hero--globe .hero__stats span { font-size: .5rem; }
+  .hero--globe h1 { font-size: clamp(1.9rem, 7.6vw, 2.6rem); margin: .8rem 0 .8rem; }
+  .hero--globe .hero__sub { font-size: .95rem; line-height: 1.5; }
+  .hero--globe .hero__cta { margin-top: 1.1rem; gap: .5rem; }
+  .hero--globe .hero__cta .btn { padding: .7rem 1.05rem; font-size: .82rem; }
+  .hero--globe .hero__mods .mods { gap: .4rem; margin-top: .6rem; }
+  .hero--globe .hero__mods .mods a { padding: .5rem .75rem; font-size: .72rem; }
+  body:not(.home) .opener { padding-top: 22vh; }
+}

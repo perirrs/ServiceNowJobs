@@ -632,7 +632,7 @@
     if (k === IX.stay) { if (!REDUCE) loopT += dt; u = (.9 + loopT * .075) % 1; } else loopT = 0;
 
     updateHud(k, p, S, sy);
-    if (sy > storyEnd) return;                  // the stage is covered: nothing to draw
+    if (sy > storyEnd || window.__globeOn) return;   // the stage is covered (by the sections below, or by the globe): nothing to draw
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
